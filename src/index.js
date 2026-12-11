@@ -1,4 +1,6 @@
-import { setEventListeners, resetValidation } from "./validate.js";
+import { FormValidator } from "./components/FormValidator.js";
+import { defaultFormConfig } from "./utils/constants.js";
+import { Card } from "./components/Card.js";
 
 const initialCards = [
   {
@@ -41,18 +43,23 @@ const profileDescriptionInput = profileEditModal.querySelector(
 );
 const profileEditForm = profileEditModal.querySelector("#edit-profile-form");
 
+const profileFormValidator = new FormValidator(
+  defaultFormConfig,
+  profileEditForm,
+);
+
 const profileAddButton = document.querySelector(".profile__add-button");
 const newCardModal = document.querySelector("#new-card-popup");
 const newCardCloseButton = newCardModal.querySelector(".popup__close");
 const newCardForm = newCardModal.querySelector("#new-card-form");
+
+const newCardFormValidator = new FormValidator(defaultFormConfig, newCardForm);
+
 const newCardNameInput = newCardModal.querySelector(
   ".popup__input_type_card-name",
 );
 const newCardLinkInput = newCardModal.querySelector(".popup__input_type_url");
 
-const cardElementTemplate = document
-  .querySelector("#card-template")
-  .content.querySelector(".card");
 const cardsList = document.querySelector(".cards__list");
 
 const cardImagePopup = document.querySelector("#image-popup");
@@ -66,8 +73,11 @@ function openModal(modal) {
   modal.classList.add("popup_is-opened");
   document.addEventListener("keydown", handleEscKey);
   const formElement = modal.querySelector(".popup__form");
-  if (formElement) {
-    resetValidation(formElement);
+
+  if (formElement === profileEditForm) {
+    profileFormValidator.resetValidation();
+  } else if (formElement === newCardForm) {
+    newCardFormValidator.resetValidation();
   }
 }
 
@@ -100,40 +110,9 @@ function handleProfileFormSubmit(evt) {
   closeModal(profileEditModal);
 }
 
-function getCardElement(
-  name = "Sin título",
-  link = "./images/placeholder.jpg",
-) {
-  const cardElement = cardElementTemplate.cloneNode(true);
-  const cardImage = cardElement.querySelector(".card__image");
-  const cardTitle = cardElement.querySelector(".card__title");
-
-  cardImage.src = link;
-  cardImage.alt = name;
-  cardTitle.textContent = name;
-
-  const likeButton = cardElement.querySelector(".card__like-button");
-  likeButton.addEventListener("click", function () {
-    likeButton.classList.toggle("card__like-button_is-active");
-  });
-
-  const deleteButton = cardElement.querySelector(".card__delete-button");
-  deleteButton.addEventListener("click", function () {
-    cardElement.remove();
-  });
-
-  cardImage.addEventListener("click", function () {
-    cardImagePopupImage.src = cardImage.src;
-    cardImagePopupImage.alt = cardImage.alt;
-    cardImagePopupCaption.textContent = cardImage.alt;
-    openModal(cardImagePopup);
-  });
-
-  return cardElement;
-}
-
 function renderCard(name, link, container) {
-  const cardElement = getCardElement(name, link);
+  const card = new Card({ name, link }, "#card-template", handleCardClick);
+  const cardElement = card.generateCard();
   container.prepend(cardElement);
 }
 
@@ -157,10 +136,19 @@ function handleOverlayClick(event) {
 function handleEscKey(event) {
   if (event.key === "Escape") {
     const openedModal = document.querySelector(".popup_is-opened");
+
     if (openedModal) {
       closeModal(openedModal);
     }
   }
+}
+
+function handleCardClick(data) {
+  cardImagePopupImage.src = data.link;
+  cardImagePopupImage.alt = data.name;
+  cardImagePopupCaption.textContent = data.name;
+
+  openModal(cardImagePopup);
 }
 
 initialCards.forEach(function (card) {
@@ -196,4 +184,5 @@ closeCardImagePopupButton.addEventListener("click", function () {
 
 newCardForm.addEventListener("submit", handleCardFormSubmit);
 
-setEventListeners();
+profileFormValidator.enableValidation();
+newCardFormValidator.enableValidation();
