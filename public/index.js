@@ -1,6 +1,7 @@
 import { FormValidator } from "./components/FormValidator.js";
 import { defaultFormConfig } from "./utils/constants.js";
 import { Card } from "./components/Card.js";
+import { Section } from "./components/Section.js";
 const initialCards = [
     {
         name: "Valle de Yosemite",
@@ -49,6 +50,14 @@ const closeCardImagePopupButton = cardImagePopup.querySelector(".popup__close");
 const cardImagePopupImage = cardImagePopup.querySelector(".popup__image");
 const cardImagePopupCaption = cardImagePopup.querySelector(".popup__caption");
 const popups = document.querySelectorAll(".popup");
+const cardsSection = new Section({
+    items: initialCards,
+    renderer: (item) => {
+        const card = new Card(item, "#card-template", handleCardClick);
+        const cardElement = card.generateCard();
+        cardsSection.addItem(cardElement);
+    },
+}, ".cards__list");
 function openModal(modal) {
     modal.classList.add("popup_is-opened");
     document.addEventListener("keydown", handleEscKey);
@@ -114,9 +123,7 @@ function handleCardClick(data) {
     cardImagePopupCaption.textContent = data.name;
     openModal(cardImagePopup);
 }
-initialCards.forEach(function (card) {
-    renderCard(card.name, card.link, cardsList);
-});
+cardsSection.renderItems();
 popups.forEach((popupElement) => {
     popupElement.addEventListener("click", handleOverlayClick);
 });
