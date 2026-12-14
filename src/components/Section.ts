@@ -1,32 +1,31 @@
 export class Section<T> {
-    private items : T[];
-    private renderer: (item:T) => void;
-    private container: HTMLElement;
+  private items: T[];
+  private renderer: (item: T) => void;
+  private container: HTMLElement;
 
-    constructor (
-        data:{ items: T[]; renderer: (item: T) => void; }, 
-        containerSelector: string
-    ){
-        this.items = data.items;
-        this.renderer = data.renderer;
+  constructor(
+    data: { items: T[]; renderer: (item: T) => void },
+    containerSelector: string,
+  ) {
+    this.items = data.items;
+    this.renderer = data.renderer;
 
-        const container = document.querySelector<HTMLElement>(containerSelector);
+    const container = document.querySelector<HTMLElement>(containerSelector);
 
-        if (!container) {
-            throw new Error( "No se encontró el contenedor de Section" );
-        }
-
-        this.container = container;
+    if (!container) {
+      throw new Error("No se encontró el contenedor de Section");
     }
 
-    addItem(element: HTMLElement): void {
-        this.container.prepend(element);
-    }
+    this.container = container;
+  }
 
-    renderItems(): void {
-        this.items.forEach(item => {
-            this.renderer(item);
-        });
-    }
+  addItem(element: HTMLElement): void {
+    this.container.prepend(element);
+  }
 
+  renderItems(): void {
+    this.items.forEach((item) => {
+      this.renderer(item);
+    });
+  }
 }

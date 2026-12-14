@@ -1,62 +1,50 @@
 # TripleTen web_project_around_es — Alrededor de los EE.UU.
 
-**Alrededor de los EE.UU.** comenzó como un proyecto estático al que tuve la oportunidad de darle vida y dinamismo mediante JavaScript.
+**Alrededor de los EE.UU.** comenzó como una página construida con HTML y CSS, cuya estructura inicial fue proporcionada por TripleTen.
 
-Agregué interactividad a los diferentes elementos de la página, permitiendo editar la información del perfil de usuario, crear y eliminar tarjetas de imágenes e interactuar con ellas.
+A lo largo de su desarrollo, incorporé interactividad mediante JavaScript, permitiendo editar perfiles, agregar y eliminar tarjetas e interactuar con las imágenes.
 
-Este proyecto fue una excelente oportunidad para seguir desarrollando mis habilidades en JavaScript y comprender mejor cómo este lenguaje aporta interactividad a las páginas web.
+Además, apliqué **TypeScript y programación orientada a objetos (POO)** para organizar la lógica en clases reutilizables, mejorar la separación de responsabilidades y fortalecer la seguridad del código mediante el tipado estático.
 
 ## ¿Qué encontrarás aquí?
 
-Dentro de esta página encontrarás un perfil pensado para compartir imágenes de interés.
+Una página donde puedes personalizar tu perfil y compartir imágenes mediante tarjetas con títulos y enlaces.
 
-Podrás editar la información del perfil, agregando tu nombre y una breve descripción.
-
-También encontrarás una sección que permite agregar nuevas imágenes mediante un enlace y acompañarlas con su respectiva descripción.
-
-Cada tarjeta ofrece la opción de dar o quitar un "like", eliminar la imagen y abrirla en una vista ampliada para apreciarla con mayor detalle.
+Cada tarjeta permite dar o quitar «Me gusta», eliminarla y abrir su imagen en una vista ampliada.
 
 ## ¿Cómo fue construido?
 
-Este proyecto llegó a mis manos como una página construida únicamente con HTML y CSS.
+Organicé la lógica del proyecto en clases TypeScript con responsabilidades específicas: `Card` y `Section` gestionan las tarjetas, `UserInfo` administra el perfil y `FormValidator` valida los formularios.
 
-Identifiqué sus elementos y me familiaricé con la estructura del DOM y las hojas de estilo existentes. Posteriormente, seleccioné los elementos que necesitaban adquirir interactividad.
+Para las ventanas emergentes, utilicé herencia mediante `Popup`, `PopupWithForm` y `PopupWithImage`.
 
-Trabajé principalmente con tres modales: edición de perfil, creación de nuevas tarjetas de imágenes y visualización ampliada de fotografías.
-
-Implementé funciones reutilizables para realizar acciones comunes, como abrir y cerrar modales. A su vez, desarrollé la lógica necesaria para editar el perfil y gestionar las tarjetas.
-
-Conecté los eventos click y submit con sus respectivos comportamientos mediante JavaScript.
-
-Después de cada tarea, realizaba pruebas y revisiones para comprobar su funcionamiento antes de continuar con la siguiente.
+Conecté las clases utilizando módulos y callbacks, realizando pruebas para comprobar su funcionamiento.
 
 ## Tecnologías y técnicas utilizadas
 
-- **HTML5:** estructura semántica, formularios, validación mediante atributos y uso de `<template>`.
-- **CSS3:** metodología BEM, diseño responsive, estados interactivos y estilos de validación.
-- **JavaScript (ES6+):** lógica de la aplicación, módulos (`import`/`export`), funciones reutilizables, arrays de objetos, métodos como `forEach()`, `some()` y `trim()`, y operadores ternarios.
-- **Manipulación del DOM:** `querySelector()`, `textContent`, `classList`, `cloneNode()`, `prepend()` y `remove()` para gestionar elementos dinámicos.
-- **Eventos e interactividad:** `addEventListener()`, `removeEventListener()`, `preventDefault()` y gestión de eventos de teclado, formularios y ventanas emergentes.
-- **Validación de formularios:** HTML5 Constraint Validation API, `ValidityState`, `validationMessage`, `setCustomValidity()` y control dinámico de botones.
-- **Accesibilidad y depuración:** atributos `alt` y `aria-label`, herramientas DevTools y consola del navegador.
+- **HTML5:** estructura semántica, formularios y plantillas `<template>`.
+- **CSS3:** metodología BEM, diseño responsive y estilos interactivos.
+- **TypeScript:** tipado estático, interfaces, genéricos y compilación a JavaScript.
+- **Programación orientada a objetos:** clases, encapsulación, herencia y reutilización de código.
+- **JavaScript ES6+:** módulos, callbacks, funciones flecha y métodos como `forEach()`, `some()` y `trim()`.
+- **DOM y eventos:** manipulación de elementos, gestión de eventos y validación de formularios.
+- **Herramientas:** npm, compilador TypeScript, Git, GitHub y DevTools.
 
 ## Retos durante el desarrollo
 
-Este proyecto representó un reto importante para mí. Sin embargo, al estar dividido en tres etapas, pude abordar su desarrollo y comprensión de manera progresiva. Aun así, el nivel de complejidad fue considerable al tratarse de mi primera experiencia implementando interactividad mediante JavaScript.
+Uno de mis mayores desafíos fue comprender cómo organizar la lógica del proyecto y distribuir las responsabilidades entre diferentes clases.
 
-Uno de mis principales retos fue comprender la diferencia entre utilizar document.querySelector() para realizar selecciones globales y element.querySelector() para trabajar dentro de elementos específicos. Esta diferencia fue cobrando sentido a lo largo del proceso.
+La transición de JavaScript a TypeScript también representó un reto, especialmente al trabajar con tipos, elementos del DOM y posibles valores `null`.
 
-Comprender la función getCardElement() resultó especialmente interesante, aunque también complejo al principio, sobre todo a medida que la función fue creciendo e incorporando nuevas responsabilidades relacionadas con cada tarjeta.
-
-Métodos como .remove(), classList.toggle() y cloneNode(true) me tomaron algo de tiempo antes de comprender su funcionamiento y comportamiento con los demás elementos del DOM.
+Aprendí a resolver estos problemas progresivamente, reutilizando código, realizando pruebas y procurando mantener las funcionalidades originales.
 
 ## Aprendizajes
 
-Este proyecto representó un salto importante en mi comprensión de JavaScript y de cómo se relaciona con HTML y CSS para el desarrollo de páginas web.
+Este proyecto me permitió comprender mejor cómo estructurar una aplicación, pasando de funciones independientes a una arquitectura basada en clases.
 
-Desarrollar la interactividad del proyecto me permitió profundizar en esta relación y familiarizarme con conceptos como la selección, manipulación y actualización del DOM, así como con el uso de eventos, funciones y elementos dinámicos.
+Aprendí la importancia del tipado, la encapsulación y la separación de responsabilidades para desarrollar código más organizado, reutilizable y fácil de mantener.
 
-Queda mucho por aprender y practicar. Sin embargo, este proyecto me ayudó a construir una base sólida y a entender con mayor claridad cómo JavaScript puede dar vida a una página web.
+Cada desafío reforzó mis conocimientos y me ayudó a ganar confianza para afrontar proyectos de mayor complejidad.
 
 ## GitHub Pages:
 

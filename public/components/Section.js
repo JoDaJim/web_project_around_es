@@ -12,7 +12,7 @@ export class Section {
         this.container.prepend(element);
     }
     renderItems() {
-        this.items.forEach(item => {
+        this.items.forEach((item) => {
             this.renderer(item);
         });
     }

@@ -1,4 +1,3 @@
-
 import type { defaultFormConfig } from "../utils/constants.js";
 
 export class FormValidator {
@@ -12,7 +11,7 @@ export class FormValidator {
 
   private showInputError(inputElement: HTMLInputElement, errorMessage: string): void {
     const errorElement = document.querySelector<HTMLSpanElement>(
-      `#${inputElement.id}-error`
+      `#${inputElement.id}-error`,
     );
 
     if (errorElement) {
@@ -25,7 +24,7 @@ export class FormValidator {
 
   private hideInputError(inputElement: HTMLInputElement): void {
     const errorElement = document.querySelector<HTMLSpanElement>(
-      `#${inputElement.id}-error`
+      `#${inputElement.id}-error`,
     );
 
     if (errorElement) {
@@ -39,11 +38,10 @@ export class FormValidator {
   private checkInputValidity(inputElement: HTMLInputElement): void {
     if (inputElement.dataset.validateTrim === "true") {
       const isOnlyWhitespace =
-        inputElement.value.length > 0 &&
-        inputElement.value.trim().length === 0;
+        inputElement.value.length > 0 && inputElement.value.trim().length === 0;
 
       inputElement.setCustomValidity(
-        isOnlyWhitespace ? "El titulo no puede contener solo espacios." : ""
+        isOnlyWhitespace ? "El titulo no puede contener solo espacios." : "",
       );
     }
 
@@ -56,29 +54,26 @@ export class FormValidator {
 
   private toggleButtonState(): void {
     const inputs = this.formElement.querySelectorAll<HTMLInputElement>(
-      this.config.inputSelector
+      this.config.inputSelector,
     );
 
     const submitButton = this.formElement.querySelector<HTMLButtonElement>(
-      this.config.submitButtonSelector
+      this.config.submitButtonSelector,
     );
 
     if (!submitButton) return;
 
     const hasInvalidInput = Array.from(inputs).some(
-      (inputElement) => !inputElement.validity.valid
+      (inputElement) => !inputElement.validity.valid,
     );
 
     submitButton.disabled = hasInvalidInput;
-    submitButton.classList.toggle(
-      this.config.inactiveButtonClass,
-      hasInvalidInput
-    );
+    submitButton.classList.toggle(this.config.inactiveButtonClass, hasInvalidInput);
   }
 
   public enableValidation(): void {
     const inputs = this.formElement.querySelectorAll<HTMLInputElement>(
-      this.config.inputSelector
+      this.config.inputSelector,
     );
 
     this.toggleButtonState();
@@ -93,7 +88,7 @@ export class FormValidator {
 
   public resetValidation(): void {
     const inputs = this.formElement.querySelectorAll<HTMLInputElement>(
-      this.config.inputSelector
+      this.config.inputSelector,
     );
 
     inputs.forEach((inputElement) => {

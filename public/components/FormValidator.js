@@ -21,8 +21,7 @@ export class FormValidator {
     }
     checkInputValidity(inputElement) {
         if (inputElement.dataset.validateTrim === "true") {
-            const isOnlyWhitespace = inputElement.value.length > 0 &&
-                inputElement.value.trim().length === 0;
+            const isOnlyWhitespace = inputElement.value.length > 0 && inputElement.value.trim().length === 0;
             inputElement.setCustomValidity(isOnlyWhitespace ? "El titulo no puede contener solo espacios." : "");
         }
         if (inputElement.validity.valid) {
